@@ -2,6 +2,7 @@ const WORK_SEC = 45;
 const REST_SEC = 15;
 const CARDIO_WORK_SEC = 50;
 const CARDIO_REST_SEC = 10;
+const PREPARATION_SEC = 10;
 const RING_CIRCUMFERENCE = 2 * Math.PI * 96;
 
 const ROUTINE = [
@@ -186,6 +187,8 @@ const els = {
   timerDisplay: document.getElementById("timer-display"),
   subTimerLabel: document.getElementById("sub-timer-label"),
   nextPreview: document.getElementById("next-preview"),
+  remainingExercises: document.getElementById("remaining-exercises"),
+  remainingExercisesSummary: document.getElementById("remaining-exercises-summary"),
   startBtn: document.getElementById("start-btn"),
   pauseBtn: document.getElementById("pause-btn"),
   restartStepBtn: document.getElementById("restart-step-btn"),
@@ -199,6 +202,7 @@ let rafId = null;
 
 let stepIndex = 0;
 let isRest = false;
+let isPreparing = false;
 let currentBlockDurationSec = ROUTINE[0].workSec;
 let remainingMs = ROUTINE[0].workSec * 1000;
 let lastFrameTime = null;
@@ -215,7 +219,9 @@ function getRemainingWorkoutSec() {
   const currentRemainingSec = remainingMs / 1000;
   let futureSec = 0;
 
-  if (!isRest) {
+  if (isPreparing) {
+    futureSec += current.workSec + current.restSec;
+  } else if (!isRest) {
     futureSec += current.restSec;
   }
 
@@ -320,6 +326,7 @@ function updateRingProgress(ratio) {
 
 function render() {
   els.totalClock.textContent = formatClock(getRemainingWorkoutSec());
+  renderRemainingExercises();
 
   if (isFinished) {
     els.body.className = "phase-amethyst";
@@ -327,7 +334,7 @@ function render() {
     els.stepCounter.textContent = `${ROUTINE.length} / ${ROUTINE.length}`;
     els.modeLabel.textContent = "TREINO FINALIZADO";
 els.exerciseTitle.textContent = "Mandou bem!";
-    els.exerciseDesc.textContent = "Você concluiu o Complexo Spectro no Amefit.";
+    els.exerciseDesc.textContent = "Você concluiu Espectro Complex no Amefit.";
     els.timerDisplay.textContent = "00:00";
     els.subTimerLabel.textContent = "Finalizado";
     els.nextPreview.textContent = "";
@@ -356,13 +363,20 @@ els.exerciseTitle.textContent = "Mandou bem!";
     els.modeLabel.textContent = "PRONTO PARA INICIAR";
   } else if (isPaused) {
     els.modeLabel.textContent = "PAUSADO";
+  } else if (isPreparing) {
+    els.modeLabel.textContent = "PREPARAÇÃO";
   } else if (isRest) {
     els.modeLabel.textContent = "DESCANSO";
   } else {
     els.modeLabel.textContent = "ATIVIDADE";
   }
 
-  if (isRest) {
+  if (isPreparing) {
+    els.subTimerLabel.textContent = "Preparação";
+    els.exerciseTitle.textContent = current.title;
+    els.exerciseDesc.textContent = "Prepare-se. O exercício começa em instantes.";
+    els.nextPreview.textContent = `A seguir: ${current.title}`;
+  } else if (isRest) {
     els.subTimerLabel.textContent = "Descanso";
     els.exerciseTitle.textContent = "Descanso";
     els.exerciseDesc.textContent = nextItem
@@ -377,11 +391,38 @@ els.exerciseTitle.textContent = "Mandou bem!";
   }
 
   els.startBtn.disabled = isRunning && !isPaused;
-  els.startBtn.textContent = isPaused ? "Retomar" : "Iniciar";
+  els.startBtn.textContent = isPaused ? "Retomar" : "Começar exercício";
   els.pauseBtn.disabled = !isRunning;
   els.pauseBtn.textContent = isPaused ? "Retomar" : "Pausar";
   els.restartStepBtn.disabled = false;
-  els.nextStepBtn.disabled = false;
+  els.nextStepBtn.disabled = !isRunning;
+  els.nextStepBtn.textContent = isPreparing
+    ? "Pular preparação"
+    : isRest ? "Próximo exercício" : "Ir para descanso";
+}
+
+function renderRemainingExercises() {
+  const firstRemainingIndex = isRest ? stepIndex + 1 : stepIndex;
+  const remaining = isFinished ? [] : ROUTINE.slice(firstRemainingIndex);
+  els.remainingExercisesSummary.textContent = `Exercícios restantes (${remaining.length})`;
+  els.remainingExercises.replaceChildren();
+
+  remaining.forEach((item, index) => {
+    const exercise = document.createElement("li");
+    const title = document.createElement("span");
+    const series = document.createElement("small");
+
+    title.textContent = item.title;
+    series.textContent = item.series;
+    exercise.append(title, series);
+
+    if (index === 0) {
+      exercise.classList.add("current-exercise");
+      title.textContent = `${item.title}${isPreparing ? " • Preparação" : isRest ? "" : " • Agora"}`;
+    }
+
+    els.remainingExercises.append(exercise);
+  });
 }
 
 function loadStep(index, startInRest = false, playAudio = false) {
@@ -402,6 +443,7 @@ function loadStep(index, startInRest = false, playAudio = false) {
   lastSeries = item.series;
 
   isRest = startInRest && item.restSec > 0;
+  isPreparing = false;
   currentBlockDurationSec = isRest ? item.restSec : item.workSec;
   remainingMs = currentBlockDurationSec * 1000;
   lastWholeSec = Math.ceil(remainingMs / 1000);
@@ -423,6 +465,17 @@ function loadStep(index, startInRest = false, playAudio = false) {
 
 function advanceBlock() {
   const current = ROUTINE[stepIndex];
+
+  if (isPreparing) {
+    isPreparing = false;
+    currentBlockDurationSec = current.workSec;
+    remainingMs = current.workSec * 1000;
+    lastWholeSec = Math.ceil(remainingMs / 1000);
+    lastFrameTime = null;
+    soundStartWork();
+    render();
+    return;
+  }
 
   if (!isRest && current.restSec > 0) {
     isRest = true;
@@ -491,11 +544,18 @@ function startWorkout() {
     resetAllWorkout();
   }
 
-  isRunning = true;
+  if (!isRunning) {
+    isRunning = true;
+    isPreparing = true;
+    isRest = false;
+    currentBlockDurationSec = PREPARATION_SEC;
+    remainingMs = PREPARATION_SEC * 1000;
+    lastWholeSec = PREPARATION_SEC;
+  }
   isPaused = false;
 
   if (!rafId) {
-    soundStartWork();
+    if (!isPreparing) soundStartWork();
     startLoop();
   }
 
@@ -522,12 +582,14 @@ function restartCurrentBlock() {
   ensureAudio();
 
   const item = ROUTINE[stepIndex];
-  currentBlockDurationSec = isRest ? item.restSec : item.workSec;
+  currentBlockDurationSec = isPreparing
+    ? PREPARATION_SEC
+    : isRest ? item.restSec : item.workSec;
   remainingMs = currentBlockDurationSec * 1000;
   lastWholeSec = Math.ceil(remainingMs / 1000);
   lastFrameTime = performance.now();
 
-  if (isRunning && !isPaused) {
+  if (isRunning && !isPaused && !isPreparing) {
     if (isRest) {
       soundStartRest();
     } else {
@@ -538,9 +600,34 @@ function restartCurrentBlock() {
   render();
 }
 
-function skipToNextExercise() {
+function advanceToNextPhase() {
   ensureAudio();
   const shouldPlay = isRunning && !isPaused;
+
+  if (isPreparing) {
+    isPreparing = false;
+    const current = ROUTINE[stepIndex];
+    currentBlockDurationSec = current.workSec;
+    remainingMs = current.workSec * 1000;
+    lastWholeSec = Math.ceil(remainingMs / 1000);
+    lastFrameTime = performance.now();
+    if (shouldPlay) soundStartWork();
+    render();
+    return;
+  }
+
+  const current = ROUTINE[stepIndex];
+  if (!isRest && current.restSec > 0) {
+    isRest = true;
+    currentBlockDurationSec = current.restSec;
+    remainingMs = current.restSec * 1000;
+    lastWholeSec = Math.ceil(remainingMs / 1000);
+    lastFrameTime = performance.now();
+    if (shouldPlay) soundStartRest();
+    render();
+    return;
+  }
+
   loadStep(stepIndex + 1, false, shouldPlay);
 }
 
@@ -550,6 +637,7 @@ function resetAllWorkout() {
 
   stepIndex = 0;
   isRest = false;
+  isPreparing = false;
   isRunning = false;
   isPaused = false;
   isFinished = false;
@@ -566,7 +654,7 @@ function resetAllWorkout() {
 els.startBtn.addEventListener("click", startWorkout);
 els.pauseBtn.addEventListener("click", togglePause);
 els.restartStepBtn.addEventListener("click", restartCurrentBlock);
-els.nextStepBtn.addEventListener("click", skipToNextExercise);
+els.nextStepBtn.addEventListener("click", advanceToNextPhase);
 els.resetAllBtn.addEventListener("click", resetAllWorkout);
 
 document.addEventListener("keydown", (event) => {

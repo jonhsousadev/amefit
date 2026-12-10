@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amefit</title>
+  <title>Espectro Complex | Amefit</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -31,6 +31,7 @@
           </svg>
         </span>
         <span class="brand-name">Amefit</span>
+        <span class="workout-name">Espectro Complex</span>
       </div>
 
       <div class="badges">
@@ -65,11 +66,16 @@
       <p id="next-preview" class="next-preview">Próximo: Gorilla Cross-Body Row</p>
     </section>
 
+    <details class="exercise-menu">
+      <summary id="remaining-exercises-summary">Exercícios restantes (20)</summary>
+      <ol id="remaining-exercises" class="exercise-list"></ol>
+    </details>
+
     <footer class="controls">
-      <button id="start-btn" class="btn btn-primary" type="button">Iniciar</button>
+      <button id="start-btn" class="btn btn-primary" type="button">Começar exercício</button>
       <button id="pause-btn" class="btn btn-secondary" type="button" disabled>Pausar</button>
       <button id="restart-step-btn" class="btn btn-secondary" type="button">Repetir Bloco</button>
-      <button id="next-step-btn" class="btn btn-secondary" type="button">Próximo</button>
+      <button id="next-step-btn" class="btn btn-secondary" type="button" disabled>Ir para descanso</button>
       <button id="reset-all-btn" class="btn btn-ghost" type="button">Zerar Treino</button>
     </footer>
   </main>
