@@ -38,6 +38,10 @@ body.is-rest {
   --glow: rgba(45, 212, 191, 0.24);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -65,6 +69,87 @@ body {
   padding: 24px;
   backdrop-filter: blur(16px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 90px var(--glow);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.activity-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.activity-status {
+  min-height: 1.4em;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.activity-status:empty {
+  display: none;
+}
+
+.activity-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 190px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.2s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.activity-card:focus-visible {
+  outline: 2px solid var(--ring-color);
+  outline-offset: 3px;
+}
+
+.activity-day {
+  color: var(--ring-color);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.activity-card strong {
+  font-size: 1.12rem;
+}
+
+.activity-description {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.activity-duration {
+  margin-top: auto;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.workout-view {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -346,5 +431,145 @@ body {
 
   .timer-display {
     font-size: 2.95rem;
+  }
+
+  .activity-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  body {
+    align-items: flex-start;
+    padding: 10px 14px;
+  }
+
+  .app {
+    max-width: 1000px;
+    padding: 16px 20px;
+    gap: 14px;
+    margin: 0 auto;
+  }
+
+  .activity-selector {
+    gap: 10px;
+  }
+
+  .activity-list {
+    max-width: 860px;
+    gap: 12px;
+  }
+
+  .activity-card {
+    min-height: 140px;
+    padding: 14px;
+    gap: 7px;
+  }
+
+  .workout-view {
+    gap: 14px;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px;
+    grid-template-areas:
+      "mode ring"
+      "title ring"
+      "desc ring"
+      "preview ring";
+    gap: 7px 20px;
+    text-align: left;
+  }
+
+  .mode-label {
+    grid-area: mode;
+  }
+
+  .exercise-title {
+    grid-area: title;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+  }
+
+  .exercise-desc {
+    grid-area: desc;
+    font-size: 0.9rem;
+  }
+
+  .ring-wrapper {
+    grid-area: ring;
+    width: 166px;
+    height: 166px;
+    margin: 0;
+  }
+
+  .timer-display {
+    font-size: 2.7rem;
+  }
+
+  .next-preview {
+    grid-area: preview;
+  }
+
+  .exercise-menu {
+    max-width: 100%;
+  }
+
+  .exercise-list {
+    max-height: 100px;
+  }
+
+  .controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .controls .btn {
+    padding: 10px 12px;
+  }
+
+  .btn-primary {
+    grid-column: span 2;
+  }
+
+  .btn-ghost {
+    grid-column: auto;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+  body {
+    padding: 6px 10px;
+  }
+
+  .app {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .top-bar {
+    gap: 8px;
+  }
+
+  .workout-view {
+    gap: 9px;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 124px;
+    gap: 4px 14px;
+  }
+
+  .ring-wrapper {
+    width: 120px;
+    height: 120px;
+  }
+
+  .timer-display {
+    font-size: 2rem;
+  }
+
+  .exercise-menu {
+    display: none;
   }
 }

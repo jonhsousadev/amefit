@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Espectro Complex | Amefit</title>
+  <title>Amefit | Treinos</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -13,6 +13,24 @@
 </head>
 <body class="phase-red">
   <main class="app">
+    <section id="activity-selector" class="activity-selector">
+      <div class="brand">
+        <span class="amethyst-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30">
+            <polygon points="32,4 54,18 54,46 32,60 10,46 10,18" fill="#9333ea" />
+            <polygon points="32,4 54,18 32,26 10,18" fill="#f5d0fe" fill-opacity="0.45" />
+          </svg>
+        </span>
+        <span class="brand-name">Amefit</span>
+      </div>
+      <p class="mode-label">ESCOLHA SUA ATIVIDADE</p>
+      <h1 class="exercise-title">Qual treino de hoje?</h1>
+      <p class="exercise-desc">Alterne os dias para combinar força, condicionamento e cardio na sua rotina.</p>
+      <p id="activity-status" class="activity-status" role="status">Carregando treinos...</p>
+      <div id="activity-list" class="activity-list"></div>
+    </section>
+
+    <div id="workout-view" class="workout-view" hidden>
     <header class="top-bar">
       <div class="brand">
         <span class="amethyst-icon" aria-hidden="true">
@@ -31,7 +49,7 @@
           </svg>
         </span>
         <span class="brand-name">Amefit</span>
-        <span class="workout-name">Espectro Complex</span>
+        <span id="workout-name" class="workout-name"></span>
       </div>
 
       <div class="badges">
@@ -77,7 +95,9 @@
       <button id="restart-step-btn" class="btn btn-secondary" type="button">Repetir Bloco</button>
       <button id="next-step-btn" class="btn btn-secondary" type="button" disabled>Ir para descanso</button>
       <button id="reset-all-btn" class="btn btn-ghost" type="button">Zerar Treino</button>
+      <button id="choose-activity-btn" class="btn btn-ghost" type="button">Escolher outra atividade</button>
     </footer>
+    </div>
   </main>
 
   <script src="app.js"></script>

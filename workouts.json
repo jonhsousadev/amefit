@@ -1,0 +1,264 @@
+{
+  "workouts": [
+    {
+      "id": "day-1",
+      "day": "DIA 1",
+      "title": "Força e corpo inteiro",
+      "name": "Dia 1 • Força",
+      "description": "Circuito com halteres e peso corporal para trabalhar o corpo todo. Use cargas que permitam manter a técnica.",
+      "phaseClass": "phase-red",
+      "exercises": [
+        {
+          "series": "Série Vermelha",
+          "phaseClass": "phase-red",
+          "title": "Dumbbell Swing",
+          "desc": "Dois halteres juntos. Impulsione o quadril à frente e mantenha o tronco firme.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Vermelha",
+          "phaseClass": "phase-red",
+          "title": "Gorilla Cross-Body Row",
+          "desc": "Tronco inclinado e coluna neutra. Alterne a remada de cada lado.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Vermelha",
+          "phaseClass": "phase-red",
+          "title": "Goblet Squat",
+          "desc": "Segure um halter junto ao peito, desça com controle e suba empurrando o chão.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Vermelha",
+          "phaseClass": "phase-red",
+          "title": "Flexão Tyson",
+          "desc": "Faça uma flexão e leve o quadril para trás em direção aos calcanhares antes de voltar à prancha. Adapte apoiando os joelhos.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Vermelha",
+          "phaseClass": "phase-red",
+          "title": "Dumbbell Swing",
+          "desc": "Repita o swing com movimento vindo do quadril e respiração controlada.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Azul",
+          "phaseClass": "phase-blue",
+          "title": "Clean & Press",
+          "desc": "Leve os halteres aos ombros e empurre acima da cabeça sem arquear as costas.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Azul",
+          "phaseClass": "phase-blue",
+          "title": "Halo",
+          "desc": "Circule um halter ao redor da cabeça, alternando o sentido com o abdômen firme.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Azul",
+          "phaseClass": "phase-blue",
+          "title": "Russian Twist",
+          "desc": "Gire o tronco de um lado ao outro sem perder a postura; faça sem peso se necessário.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Azul",
+          "phaseClass": "phase-blue",
+          "title": "Flexão Pelican",
+          "desc": "Variação avançada: use apoio estável e amplitude confortável. Adapte com uma flexão inclinada e pare se sentir dor.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Azul",
+          "phaseClass": "phase-blue",
+          "title": "Clean & Press",
+          "desc": "Repita a sequência com postura estável e uma carga confortável.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Ametista",
+          "phaseClass": "phase-amethyst",
+          "title": "Thruster",
+          "desc": "Agache com os halteres nos ombros e, ao subir, empurre-os acima da cabeça.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Ametista",
+          "phaseClass": "phase-amethyst",
+          "title": "Renegade Row",
+          "desc": "Em prancha, alterne remadas mantendo o quadril estável; faça apoiado nos joelhos se preciso.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Ametista",
+          "phaseClass": "phase-amethyst",
+          "title": "Flexão fechada",
+          "desc": "Aproxime as mãos um pouco mais que a largura dos ombros e mantenha os cotovelos próximos ao corpo. Apoie os joelhos para adaptar.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Ametista",
+          "phaseClass": "phase-amethyst",
+          "title": "Thruster",
+          "desc": "Mantenha o ritmo confortável no agachamento e desenvolvimento.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Série Ametista",
+          "phaseClass": "phase-amethyst",
+          "title": "Renegade Row",
+          "desc": "Último bloco de força: priorize controle e estabilidade do tronco.",
+          "workSec": 40,
+          "restSec": 20
+        }
+      ]
+    },
+    {
+      "id": "day-2",
+      "day": "DIA 2",
+      "title": "Cardio intervalado",
+      "name": "Dia 2 • Cardio",
+      "description": "Intervalos de baixo equipamento com polichinelos, mountain climbers e variações. Escolha versões de baixo impacto quando precisar.",
+      "phaseClass": "phase-blue",
+      "exercises": [
+        {
+          "series": "Circuito 1",
+          "phaseClass": "phase-blue",
+          "title": "Polichinelos",
+          "desc": "Mantenha ritmo constante. Adaptação: abra uma perna de cada vez, sem saltar.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 1",
+          "phaseClass": "phase-blue",
+          "title": "Mountain Climbers",
+          "desc": "Em prancha, traga os joelhos alternadamente ao peito. Faça devagar ou apoie as mãos em uma superfície elevada.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 1",
+          "phaseClass": "phase-blue",
+          "title": "Corrida com joelhos altos",
+          "desc": "Corra no lugar elevando os joelhos; para baixo impacto, marche sem saltar.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 1",
+          "phaseClass": "phase-blue",
+          "title": "Skater Steps",
+          "desc": "Alterne passos laterais e toque o pé atrás; mantenha o movimento sem salto para reduzir impacto.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 1",
+          "phaseClass": "phase-blue",
+          "title": "Agachamento + alcance",
+          "desc": "Faça um agachamento confortável e estenda os braços ao subir.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 2",
+          "phaseClass": "phase-amethyst",
+          "title": "Polichinelos",
+          "desc": "Retome em um ritmo que permita manter a respiração sob controle. Adaptação: passos laterais.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 2",
+          "phaseClass": "phase-amethyst",
+          "title": "Mountain Climbers",
+          "desc": "Alterne os joelhos com o tronco firme; diminua a velocidade quando necessário.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 2",
+          "phaseClass": "phase-amethyst",
+          "title": "Corrida com joelhos altos",
+          "desc": "Alterne os joelhos no seu ritmo. Marcha no lugar é uma opção de baixo impacto.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 2",
+          "phaseClass": "phase-amethyst",
+          "title": "Skater Steps",
+          "desc": "Dê passos laterais controlados, mantendo equilíbrio e joelhos levemente flexionados.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 2",
+          "phaseClass": "phase-amethyst",
+          "title": "Agachamento + alcance",
+          "desc": "Desça apenas até onde for confortável e alcance os braços ao retornar.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 3",
+          "phaseClass": "phase-blue",
+          "title": "Polichinelos",
+          "desc": "Última rodada. Diminua a amplitude ou alterne os pés sem salto se precisar.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 3",
+          "phaseClass": "phase-blue",
+          "title": "Mountain Climbers",
+          "desc": "Faça o movimento com controle, mantendo os ombros sobre as mãos.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 3",
+          "phaseClass": "phase-blue",
+          "title": "Corrida com joelhos altos",
+          "desc": "Escolha corrida ou marcha e mantenha um esforço sustentável.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 3",
+          "phaseClass": "phase-blue",
+          "title": "Skater Steps",
+          "desc": "Alterne os passos laterais com controle até o sinal de descanso.",
+          "workSec": 40,
+          "restSec": 20
+        },
+        {
+          "series": "Circuito 3",
+          "phaseClass": "phase-blue",
+          "title": "Agachamento + alcance",
+          "desc": "Feche o circuito em ritmo confortável e termine com alguns passos leves.",
+          "workSec": 40,
+          "restSec": 20
+        }
+      ]
+    }
+  ]
+}

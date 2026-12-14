@@ -1,182 +1,17 @@
-const WORK_SEC = 45;
-const REST_SEC = 15;
-const CARDIO_WORK_SEC = 50;
-const CARDIO_REST_SEC = 10;
 const PREPARATION_SEC = 10;
 const RING_CIRCUMFERENCE = 2 * Math.PI * 96;
 
-const ROUTINE = [
-  // Série Vermelha (5 min)
-  {
-    series: "Série Vermelha",
-    phaseClass: "phase-red",
-    title: "Dumbbell Swing",
-    desc: "Dois halteres de 5 kg juntos (~10 kg). Impulsione o quadril à frente e mantenha o tronco firme.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Vermelha",
-    phaseClass: "phase-red",
-    title: "Gorilla Cross-Body Row",
-    desc: "Tronco inclinado e coluna neutra. Alterne a puxada de cada halter de 5 kg em direção ao quadril oposto.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Vermelha",
-    phaseClass: "phase-red",
-    title: "Goblet Squat",
-    desc: "Segure os dois halteres juntos junto ao peito, desça com controle e suba empurrando o chão.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Vermelha",
-    phaseClass: "phase-red",
-    title: "Flexão Pelican (Base 5)",
-    desc: "Execute as flexões Pelican com cadência limpa para ativar peitoral, ombros e estabilidade.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Vermelha",
-    phaseClass: "phase-red",
-    title: "Dumbbell Swing",
-    desc: "Segunda passagem no swing com os dois halteres de 5 kg, mantendo ritmo constante e respiração.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-
-  // Série Azul (5 min)
-  {
-    series: "Série Azul",
-    phaseClass: "phase-blue",
-    title: "Clean & Press",
-    desc: "Com um halter de 5 kg em cada mão, leve aos ombros e empurre acima da cabeça com controle.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Azul",
-    phaseClass: "phase-blue",
-    title: "Halo",
-    desc: "Segure os dois halteres juntos e circunde a cabeça alternando os lados com abdômen firme.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Azul",
-    phaseClass: "phase-blue",
-    title: "Russian Twist",
-    desc: "Com os halteres juntos à frente do corpo, gire o tronco de um lado ao outro sem perder a postura.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Azul",
-    phaseClass: "phase-blue",
-    title: "Flexão Pelican (Base 10)",
-    desc: "Mantenha controle técnico e pausa breve na fase mais exigente para elevar a tensão muscular.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Azul",
-    phaseClass: "phase-blue",
-    title: "Clean & Press",
-    desc: "Repita a sequência de arranco e desenvolvimento mantendo postura estável e cadência firme.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-
-  // Série Ametista (5 min)
-  {
-    series: "Série Ametista",
-    phaseClass: "phase-amethyst",
-    title: "Thruster",
-    desc: "Agache com os halteres nos ombros e, ao subir, empurre direto acima da cabeça em movimento contínuo.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Ametista",
-    phaseClass: "phase-amethyst",
-    title: "Renegade Row + Flexão",
-    desc: "Faça 1 flexão e 1 remada de cada lado estabilizando o core e o quadril sem balançar.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Ametista",
-    phaseClass: "phase-amethyst",
-    title: "Flexão Pelican (Base 15)",
-    desc: "Fechamento muscular da série com máxima qualidade técnica; quebre em blocos curtos se precisar.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Ametista",
-    phaseClass: "phase-amethyst",
-    title: "Thruster",
-    desc: "Mantenha a intensidade no agachamento + desenvolvimento para consolidar o pico metabólico.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-  {
-    series: "Série Ametista",
-    phaseClass: "phase-amethyst",
-    title: "Renegade Row + Flexão",
-    desc: "Último bloco de força antes do cardio final, mantendo controle firme até o sinal de descanso.",
-    workSec: WORK_SEC,
-    restSec: REST_SEC
-  },
-
-  // Finalizador Cardio (5 min: 50s atividade / 10s descanso)
-  {
-    series: "Série Ametista • Cardio",
-    phaseClass: "phase-amethyst",
-    title: "Polichinelos (Round 1)",
-    desc: "Sem halteres. Ritmo contínuo e respiração controlada durante os 50 segundos.",
-    workSec: CARDIO_WORK_SEC,
-    restSec: CARDIO_REST_SEC
-  },
-  {
-    series: "Série Ametista • Cardio",
-    phaseClass: "phase-amethyst",
-    title: "Polichinelos (Round 2)",
-    desc: "Mantenha a amplitude dos braços e pernas sem perder o ritmo.",
-    workSec: CARDIO_WORK_SEC,
-    restSec: CARDIO_REST_SEC
-  },
-  {
-    series: "Série Ametista • Cardio",
-    phaseClass: "phase-amethyst",
-    title: "Polichinelos (Round 3)",
-    desc: "Metade do cardio: respire pelo nariz e solte o ar de forma ritmada.",
-    workSec: CARDIO_WORK_SEC,
-    restSec: CARDIO_REST_SEC
-  },
-  {
-    series: "Série Ametista • Cardio",
-    phaseClass: "phase-amethyst",
-    title: "Polichinelos (Round 4)",
-    desc: "Segure a cadência firme até o fim dos 50 segundos.",
-    workSec: CARDIO_WORK_SEC,
-    restSec: CARDIO_REST_SEC
-  },
-  {
-    series: "Série Ametista • Cardio",
-    phaseClass: "phase-amethyst",
-    title: "Polichinelos (Round 5)",
-    desc: "Último minuto de descarga cardiovascular para fechar os 20 minutos.",
-    workSec: CARDIO_WORK_SEC,
-    restSec: 0
-  }
-];
+let workouts = [];
+let currentWorkout = null;
+let ROUTINE = [];
 
 const els = {
   body: document.body,
+  activitySelector: document.getElementById("activity-selector"),
+  activityList: document.getElementById("activity-list"),
+  activityStatus: document.getElementById("activity-status"),
+  workoutView: document.getElementById("workout-view"),
+  workoutName: document.getElementById("workout-name"),
   seriesBadge: document.getElementById("series-badge"),
   stepCounter: document.getElementById("step-counter"),
   totalClock: document.getElementById("total-clock"),
@@ -193,7 +28,8 @@ const els = {
   pauseBtn: document.getElementById("pause-btn"),
   restartStepBtn: document.getElementById("restart-step-btn"),
   nextStepBtn: document.getElementById("next-step-btn"),
-  resetAllBtn: document.getElementById("reset-all-btn")
+  resetAllBtn: document.getElementById("reset-all-btn"),
+  chooseActivityBtn: document.getElementById("choose-activity-btn")
 };
 
 let audioCtx = null;
@@ -203,14 +39,122 @@ let rafId = null;
 let stepIndex = 0;
 let isRest = false;
 let isPreparing = false;
-let currentBlockDurationSec = ROUTINE[0].workSec;
-let remainingMs = ROUTINE[0].workSec * 1000;
+let currentBlockDurationSec = 0;
+let remainingMs = 0;
 let lastFrameTime = null;
-let lastWholeSec = ROUTINE[0].workSec;
+let lastWholeSec = 0;
 let isRunning = false;
 let isPaused = false;
 let isFinished = false;
-let lastSeries = ROUTINE[0].series;
+let lastSeries = null;
+
+function validateWorkouts(data) {
+  const validPhases = new Set(["phase-red", "phase-blue", "phase-amethyst"]);
+  if (!Array.isArray(data?.workouts) || data.workouts.length === 0) {
+    throw new Error("O arquivo não contém treinos.");
+  }
+
+  for (const workout of data.workouts) {
+    if (
+      typeof workout.id !== "string" ||
+      typeof workout.day !== "string" ||
+      typeof workout.title !== "string" ||
+      typeof workout.name !== "string" ||
+      typeof workout.description !== "string" ||
+      !validPhases.has(workout.phaseClass) ||
+      !Array.isArray(workout.exercises) ||
+      workout.exercises.length === 0
+    ) {
+      throw new Error("Há um treino com dados incompletos.");
+    }
+
+    for (const exercise of workout.exercises) {
+      if (
+        typeof exercise.series !== "string" ||
+        typeof exercise.title !== "string" ||
+        typeof exercise.desc !== "string" ||
+        !validPhases.has(exercise.phaseClass) ||
+        !Number.isInteger(exercise.workSec) ||
+        exercise.workSec <= 0 ||
+        !Number.isInteger(exercise.restSec) ||
+        exercise.restSec < 0
+      ) {
+        throw new Error(`O treino "${workout.title}" contém um exercício inválido.`);
+      }
+    }
+  }
+}
+
+function renderActivityCards() {
+  els.activityList.replaceChildren();
+
+  workouts.forEach((workout) => {
+    const card = document.createElement("button");
+    const day = document.createElement("span");
+    const title = document.createElement("strong");
+    const description = document.createElement("span");
+    const duration = document.createElement("span");
+    const durationSec = workout.exercises.reduce(
+      (total, exercise) => total + exercise.workSec + exercise.restSec,
+      0
+    );
+
+    card.type = "button";
+    card.className = "activity-card";
+    day.className = "activity-day";
+    day.textContent = workout.day;
+    title.textContent = workout.title;
+    description.className = "activity-description";
+    description.textContent = workout.description;
+    duration.className = "activity-duration";
+    duration.textContent = `Duração aprox.: ${formatClock(durationSec)}`;
+    card.append(day, title, description, duration);
+    card.addEventListener("click", () => selectWorkout(workout));
+    els.activityList.append(card);
+  });
+}
+
+async function loadWorkouts() {
+  els.activityStatus.textContent = "Carregando treinos...";
+  els.activityList.replaceChildren();
+
+  try {
+    const response = await fetch("./workouts.json");
+    if (!response.ok) {
+      throw new Error(`Falha ao carregar os treinos (HTTP ${response.status}).`);
+    }
+
+    const data = await response.json();
+    validateWorkouts(data);
+    workouts = data.workouts;
+    els.activityStatus.textContent = "";
+    renderActivityCards();
+  } catch (error) {
+    console.error("Não foi possível carregar workouts.json.", error);
+    els.activityStatus.textContent =
+      `Não foi possível carregar os treinos: ${error.message} Confira se workouts.json está disponível e abra o app por um servidor HTTP.`;
+  }
+}
+
+function selectWorkout(workout) {
+  currentWorkout = workout;
+  ROUTINE = workout.exercises;
+  els.activitySelector.hidden = true;
+  els.workoutView.hidden = false;
+  els.workoutName.textContent = workout.name;
+  resetAllWorkout();
+}
+
+function showActivitySelection() {
+  if (isRunning && !window.confirm("Sair agora vai zerar o treino atual. Deseja continuar?")) {
+    return;
+  }
+
+  resetAllWorkout();
+  els.workoutView.hidden = true;
+  els.activitySelector.hidden = false;
+  els.body.className = "phase-amethyst";
+}
 
 function getRemainingWorkoutSec() {
   if (isFinished) return 0;
@@ -329,12 +273,12 @@ function render() {
   renderRemainingExercises();
 
   if (isFinished) {
-    els.body.className = "phase-amethyst";
+    els.body.className = currentWorkout.phaseClass;
     els.seriesBadge.textContent = "Concluído";
     els.stepCounter.textContent = `${ROUTINE.length} / ${ROUTINE.length}`;
     els.modeLabel.textContent = "TREINO FINALIZADO";
-els.exerciseTitle.textContent = "Mandou bem!";
-    els.exerciseDesc.textContent = "Você concluiu Espectro Complex no Amefit.";
+    els.exerciseTitle.textContent = "Mandou bem!";
+    els.exerciseDesc.textContent = `Você concluiu ${currentWorkout.name} no Amefit.`;
     els.timerDisplay.textContent = "00:00";
     els.subTimerLabel.textContent = "Finalizado";
     els.nextPreview.textContent = "";
@@ -656,9 +600,11 @@ els.pauseBtn.addEventListener("click", togglePause);
 els.restartStepBtn.addEventListener("click", restartCurrentBlock);
 els.nextStepBtn.addEventListener("click", advanceToNextPhase);
 els.resetAllBtn.addEventListener("click", resetAllWorkout);
+els.chooseActivityBtn.addEventListener("click", showActivitySelection);
 
 document.addEventListener("keydown", (event) => {
   if (event.code === "Space") {
+    if (!currentWorkout) return;
     event.preventDefault();
     if (!isRunning) {
       startWorkout();
@@ -674,4 +620,4 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-render();
+loadWorkouts();
