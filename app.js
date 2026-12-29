@@ -10,14 +10,28 @@ const els = {
   activitySelector: document.getElementById("activity-selector"),
   activityList: document.getElementById("activity-list"),
   activityStatus: document.getElementById("activity-status"),
+  infoDialog: document.getElementById("info-dialog"),
+  infoDialogKicker: document.getElementById("info-dialog-kicker"),
+  infoDialogTitle: document.getElementById("info-dialog-title"),
+  infoObjectiveLabel: document.getElementById("info-objective-label"),
+  infoObjective: document.getElementById("info-objective"),
+  infoDescriptionLabel: document.getElementById("info-description-label"),
+  infoDescription: document.getElementById("info-description"),
+  infoNextSection: document.getElementById("info-next-section"),
+  infoNext: document.getElementById("info-next"),
+  closeInfoDialogBtn: document.getElementById("close-info-dialog"),
+  exerciseInfoBtn: document.getElementById("exercise-info-btn"),
   workoutView: document.getElementById("workout-view"),
   workoutName: document.getElementById("workout-name"),
+  workoutObjective: document.getElementById("workout-objective"),
   seriesBadge: document.getElementById("series-badge"),
   stepCounter: document.getElementById("step-counter"),
   totalClock: document.getElementById("total-clock"),
   modeLabel: document.getElementById("mode-label"),
   exerciseTitle: document.getElementById("exercise-title"),
   exerciseDesc: document.getElementById("exercise-desc"),
+  workoutProgress: document.getElementById("workout-progress"),
+  workoutProgressFill: document.getElementById("workout-progress-fill"),
   ringIndicator: document.getElementById("ring-indicator"),
   timerDisplay: document.getElementById("timer-display"),
   subTimerLabel: document.getElementById("sub-timer-label"),
@@ -61,11 +75,21 @@ function validateWorkouts(data) {
       typeof workout.title !== "string" ||
       typeof workout.name !== "string" ||
       typeof workout.description !== "string" ||
+      typeof workout.objective !== "string" ||
       !validPhases.has(workout.phaseClass) ||
       !Array.isArray(workout.exercises) ||
-      workout.exercises.length === 0
+      workout.exercises.length === 0 ||
+      (workout.rounds !== undefined && (!Number.isInteger(workout.rounds) || workout.rounds < 1))
     ) {
       throw new Error("Há um treino com dados incompletos.");
+    }
+
+    if (
+      workout.rounds &&
+      (!workout.exercises.some((exercise) => exercise.block === "main") ||
+        !workout.exercises.some((exercise) => exercise.block === "finisher"))
+    ) {
+      throw new Error(`O treino "${workout.title}" precisa de bloco principal e finalizador.`);
     }
 
     for (const exercise of workout.exercises) {
@@ -85,33 +109,118 @@ function validateWorkouts(data) {
   }
 }
 
+function getWorkoutRoutine(workout) {
+  const phases = [
+    { name: "Azul", phaseClass: "phase-blue" },
+    { name: "Violeta", phaseClass: "phase-amethyst" },
+    { name: "Vermelha", phaseClass: "phase-red" }
+  ];
+
+  if (workout.rounds) {
+    const mainExercises = workout.exercises.filter((exercise) => exercise.block === "main");
+    const finishers = workout.exercises.filter((exercise) => exercise.block === "finisher");
+    const mainRoutine = Array.from({ length: workout.rounds }, (_, roundIndex) => {
+      const phaseIndex = roundIndex === 0 ? 0 : roundIndex === workout.rounds - 1 ? 2 : 1;
+      const phase = phases[phaseIndex];
+
+      return mainExercises.map((exercise, exerciseIndex) => {
+        const isRoundEnd = exerciseIndex === mainExercises.length - 1;
+        const isLastRound = roundIndex === workout.rounds - 1;
+
+        return {
+          ...exercise,
+          series: `Série ${roundIndex + 1}/${workout.rounds} • ${phase.name}`,
+          phaseClass: phase.phaseClass,
+          restSec: isRoundEnd ? (isLastRound ? 0 : 15) : exercise.restSec
+        };
+      });
+    }).flat();
+
+    return mainRoutine.concat(finishers.map((exercise) => ({
+      ...exercise,
+      phaseClass: "phase-red",
+      restSec: 0
+    })));
+  }
+
+  return workout.exercises.map((exercise, index) => {
+    const phaseIndex = Math.min(2, Math.floor(index * phases.length / workout.exercises.length));
+    const phase = phases[phaseIndex];
+    return {
+      ...exercise,
+      series: `Fase ${phase.name}`,
+      phaseClass: phase.phaseClass
+    };
+  });
+}
+
 function renderActivityCards() {
   els.activityList.replaceChildren();
 
   workouts.forEach((workout) => {
-    const card = document.createElement("button");
+    const card = document.createElement("article");
+    const details = document.createElement("div");
     const day = document.createElement("span");
     const title = document.createElement("strong");
-    const description = document.createElement("span");
     const duration = document.createElement("span");
-    const durationSec = workout.exercises.reduce(
+    const actions = document.createElement("div");
+    const selectButton = document.createElement("button");
+    const infoButton = createInfoIconButton(`Objetivo e detalhes de ${workout.title}`);
+    const durationSec = getWorkoutRoutine(workout).reduce(
       (total, exercise) => total + exercise.workSec + exercise.restSec,
       0
     );
 
-    card.type = "button";
     card.className = "activity-card";
+    details.className = "activity-card-details";
     day.className = "activity-day";
     day.textContent = workout.day;
     title.textContent = workout.title;
-    description.className = "activity-description";
-    description.textContent = workout.description;
     duration.className = "activity-duration";
     duration.textContent = `Duração aprox.: ${formatClock(durationSec)}`;
-    card.append(day, title, description, duration);
-    card.addEventListener("click", () => selectWorkout(workout));
+    actions.className = "activity-card-actions";
+    selectButton.type = "button";
+    selectButton.className = "activity-card-start";
+    selectButton.textContent = "Abrir treino";
+    selectButton.addEventListener("click", () => selectWorkout(workout));
+    infoButton.addEventListener("click", () => openInfoDialog({
+      kicker: workout.day,
+      title: workout.title,
+      objective: workout.objective,
+      objectiveLabel: "Objetivo",
+      description: workout.description,
+      descriptionLabel: "Sobre o treino",
+      next: `${formatClock(durationSec)} de duração aproximada`
+    }));
+    actions.append(selectButton, infoButton);
+    details.append(day, title, duration);
+    card.append(details, actions);
     els.activityList.append(card);
   });
+}
+
+function createInfoIconButton(label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn btn-ghost btn-icon info-icon-btn";
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>';
+  return button;
+}
+
+function openInfoDialog({ kicker, title, objective, objectiveLabel, description, descriptionLabel, next }) {
+  ensureAudio();
+  soundSelect();
+  els.infoDialogKicker.textContent = kicker;
+  els.infoDialogTitle.textContent = title;
+  els.infoObjective.textContent = objective;
+  els.infoObjectiveLabel.textContent = objectiveLabel;
+  els.infoDescription.textContent = description;
+  els.infoDescriptionLabel.textContent = descriptionLabel;
+  els.infoNext.textContent = next || "";
+  els.infoNextSection.hidden = !next;
+  els.infoDialog.showModal();
 }
 
 async function loadWorkouts() {
@@ -137,11 +246,14 @@ async function loadWorkouts() {
 }
 
 function selectWorkout(workout) {
+  ensureAudio();
+  soundSelect();
   currentWorkout = workout;
-  ROUTINE = workout.exercises;
+  ROUTINE = getWorkoutRoutine(workout);
   els.activitySelector.hidden = true;
   els.workoutView.hidden = false;
   els.workoutName.textContent = workout.name;
+  els.workoutObjective.textContent = `Objetivo: ${workout.objective}`;
   resetAllWorkout();
 }
 
@@ -150,6 +262,8 @@ function showActivitySelection() {
     return;
   }
 
+  ensureAudio();
+  soundSelect();
   resetAllWorkout();
   els.workoutView.hidden = true;
   els.activitySelector.hidden = false;
@@ -195,7 +309,7 @@ function ensureAudio() {
   }
 }
 
-function playTone(freq, durationSec = 0.16, type = "sine", gainPeak = 0.16, delaySec = 0) {
+function playTone(freq, durationSec = 0.2, type = "sine", gainPeak = 0.28, delaySec = 0) {
   if (!audioCtx) return;
   const startAt = audioCtx.currentTime + delaySec;
   const osc = audioCtx.createOscillator();
@@ -216,30 +330,56 @@ function playTone(freq, durationSec = 0.16, type = "sine", gainPeak = 0.16, dela
 }
 
 function soundStartWork() {
-  playTone(587.33, 0.14, "triangle", 0.18, 0);
-  playTone(880, 0.22, "triangle", 0.2, 0.15);
+  playTone(587.33, 0.18, "triangle", 0.28, 0);
+  playTone(880, 0.28, "triangle", 0.32, 0.15);
+}
+
+function soundStartWorkout() {
+  playTone(440, 0.2, "sine", 0.28, 0);
+  playTone(659.25, 0.24, "triangle", 0.32, 0.14);
+  playTone(880, 0.32, "triangle", 0.36, 0.3);
+}
+
+function soundPause() {
+  playTone(440, 0.2, "sine", 0.3, 0);
+  playTone(349.23, 0.24, "sine", 0.28, 0.12);
+}
+
+function soundResume() {
+  playTone(587.33, 0.16, "triangle", 0.3, 0);
+  playTone(783.99, 0.24, "triangle", 0.34, 0.12);
+}
+
+function soundReset() {
+  playTone(523.25, 0.16, "sine", 0.28, 0);
+  playTone(392, 0.22, "sine", 0.3, 0.13);
+}
+
+function soundSelect() {
+  playTone(659.25, 0.16, "triangle", 0.3, 0);
+  playTone(880, 0.24, "triangle", 0.32, 0.12);
 }
 
 function soundStartRest() {
-  playTone(523.25, 0.16, "sine", 0.16, 0);
-  playTone(392.0, 0.24, "sine", 0.16, 0.16);
+  playTone(523.25, 0.2, "sine", 0.26, 0);
+  playTone(392.0, 0.28, "sine", 0.24, 0.16);
 }
 
 function soundCountdownTick() {
-  playTone(740, 0.09, "sine", 0.12, 0);
+  playTone(740, 0.12, "sine", 0.22, 0);
 }
 
 function soundSeriesChange() {
-  playTone(523.25, 0.15, "triangle", 0.18, 0);
-  playTone(659.25, 0.15, "triangle", 0.18, 0.14);
-  playTone(783.99, 0.28, "triangle", 0.2, 0.28);
+  playTone(523.25, 0.18, "triangle", 0.28, 0);
+  playTone(659.25, 0.18, "triangle", 0.3, 0.14);
+  playTone(783.99, 0.32, "triangle", 0.34, 0.28);
 }
 
 function soundFinish() {
-  playTone(523.25, 0.16, "triangle", 0.18, 0);
-  playTone(659.25, 0.16, "triangle", 0.18, 0.16);
-  playTone(783.99, 0.16, "triangle", 0.18, 0.32);
-  playTone(1046.5, 0.38, "triangle", 0.22, 0.48);
+  playTone(523.25, 0.2, "triangle", 0.28, 0);
+  playTone(659.25, 0.2, "triangle", 0.3, 0.16);
+  playTone(783.99, 0.2, "triangle", 0.32, 0.32);
+  playTone(1046.5, 0.44, "triangle", 0.36, 0.48);
 }
 
 async function requestWakeLock() {
@@ -268,8 +408,26 @@ function updateRingProgress(ratio) {
   els.ringIndicator.style.strokeDashoffset = offset.toFixed(2);
 }
 
+function updateWorkoutProgress() {
+  const totalSec = ROUTINE.reduce(
+    (total, exercise) => total + exercise.workSec + exercise.restSec,
+    0
+  );
+  const preparationSec = isPreparing ? remainingMs / 1000 : 0;
+  const workoutRemainingSec = Math.max(0, getRemainingWorkoutSec() - preparationSec);
+  const progress = totalSec > 0
+    ? Math.max(0, Math.min(1, 1 - workoutRemainingSec / totalSec))
+    : 0;
+  const percent = Math.round(progress * 100);
+
+  els.workoutProgressFill.style.width = `${progress * 100}%`;
+  els.workoutProgress.setAttribute("aria-valuenow", String(percent));
+  els.workoutProgress.setAttribute("aria-valuetext", `${percent}% concluído`);
+}
+
 function render() {
   els.totalClock.textContent = formatClock(getRemainingWorkoutSec());
+  updateWorkoutProgress();
   renderRemainingExercises();
 
   if (isFinished) {
@@ -278,7 +436,7 @@ function render() {
     els.stepCounter.textContent = `${ROUTINE.length} / ${ROUTINE.length}`;
     els.modeLabel.textContent = "TREINO FINALIZADO";
     els.exerciseTitle.textContent = "Mandou bem!";
-    els.exerciseDesc.textContent = `Você concluiu ${currentWorkout.name} no Amefit.`;
+    els.exerciseDesc.textContent = `Você concluiu ${currentWorkout.name} no Spectral Complex.`;
     els.timerDisplay.textContent = "00:00";
     els.subTimerLabel.textContent = "Finalizado";
     els.nextPreview.textContent = "";
@@ -286,7 +444,9 @@ function render() {
     els.startBtn.disabled = false;
     els.startBtn.textContent = "Iniciar Novamente";
     els.pauseBtn.disabled = true;
-    els.pauseBtn.textContent = "Pausar";
+    els.pauseBtn.setAttribute("aria-label", "Pausar");
+    els.pauseBtn.title = "Pausar";
+    els.pauseBtn.classList.remove("is-resume");
     els.restartStepBtn.disabled = true;
     els.nextStepBtn.disabled = true;
     return;
@@ -297,7 +457,8 @@ function render() {
   const remainingSecFloat = remainingMs / 1000;
   const progressRatio = currentBlockDurationSec > 0 ? remainingSecFloat / currentBlockDurationSec : 0;
 
-  els.body.className = `${current.phaseClass}${isRest ? " is-rest" : ""}`;
+  const focusClass = isRunning ? " is-focused" : "";
+  els.body.className = `${current.phaseClass}${isRest ? " is-rest" : ""}${focusClass}`;
   els.seriesBadge.textContent = current.series;
   els.stepCounter.textContent = `${stepIndex + 1} / ${ROUTINE.length}`;
   els.timerDisplay.textContent = formatClock(remainingSecFloat);
@@ -337,12 +498,17 @@ function render() {
   els.startBtn.disabled = isRunning && !isPaused;
   els.startBtn.textContent = isPaused ? "Retomar" : "Começar exercício";
   els.pauseBtn.disabled = !isRunning;
-  els.pauseBtn.textContent = isPaused ? "Retomar" : "Pausar";
+  const pauseLabel = isPaused ? "Retomar" : "Pausar";
+  els.pauseBtn.setAttribute("aria-label", pauseLabel);
+  els.pauseBtn.title = pauseLabel;
+  els.pauseBtn.classList.toggle("is-resume", isPaused);
   els.restartStepBtn.disabled = false;
   els.nextStepBtn.disabled = !isRunning;
-  els.nextStepBtn.textContent = isPreparing
+  const nextStepLabel = isPreparing
     ? "Pular preparação"
     : isRest ? "Próximo exercício" : "Ir para descanso";
+  els.nextStepBtn.setAttribute("aria-label", nextStepLabel);
+  els.nextStepBtn.title = nextStepLabel;
 }
 
 function renderRemainingExercises() {
@@ -474,7 +640,6 @@ function startLoop() {
 
 function stopLoop() {
   if (rafId) {
-    cancelAnimationFrame(rafId);
     rafId = null;
   }
   lastFrameTime = null;
@@ -495,11 +660,13 @@ function startWorkout() {
     currentBlockDurationSec = PREPARATION_SEC;
     remainingMs = PREPARATION_SEC * 1000;
     lastWholeSec = PREPARATION_SEC;
+    soundStartWorkout();
+  } else if (isPaused) {
+    soundResume();
   }
   isPaused = false;
 
   if (!rafId) {
-    if (!isPreparing) soundStartWork();
     startLoop();
   }
 
@@ -512,9 +679,11 @@ function togglePause() {
 
   isPaused = !isPaused;
   if (isPaused) {
+    soundPause();
     stopLoop();
     releaseWakeLock();
   } else {
+    soundResume();
     requestWakeLock();
     startLoop();
   }
@@ -539,6 +708,8 @@ function restartCurrentBlock() {
     } else {
       soundStartWork();
     }
+  } else {
+    soundSelect();
   }
 
   render();
@@ -547,6 +718,7 @@ function restartCurrentBlock() {
 function advanceToNextPhase() {
   ensureAudio();
   const shouldPlay = isRunning && !isPaused;
+  if (!shouldPlay) soundSelect();
 
   if (isPreparing) {
     isPreparing = false;
@@ -599,8 +771,33 @@ els.startBtn.addEventListener("click", startWorkout);
 els.pauseBtn.addEventListener("click", togglePause);
 els.restartStepBtn.addEventListener("click", restartCurrentBlock);
 els.nextStepBtn.addEventListener("click", advanceToNextPhase);
-els.resetAllBtn.addEventListener("click", resetAllWorkout);
+els.resetAllBtn.addEventListener("click", () => {
+  ensureAudio();
+  soundReset();
+  resetAllWorkout();
+});
 els.chooseActivityBtn.addEventListener("click", showActivitySelection);
+els.exerciseInfoBtn.addEventListener("click", () => {
+  const current = ROUTINE[stepIndex];
+  const next = ROUTINE[stepIndex + 1];
+  openInfoDialog({
+    kicker: current.series,
+    title: isRest ? "Descanso" : current.title,
+    objective: currentWorkout.objective,
+    objectiveLabel: "Objetivo do treino",
+    description: isRest ? "Recupere o fôlego antes do próximo exercício." : current.desc,
+    descriptionLabel: "Como executar",
+    next: next ? next.title : "Último exercício do treino"
+  });
+});
+els.closeInfoDialogBtn.addEventListener("click", () => els.infoDialog.close());
+els.infoDialog.addEventListener("close", () => {
+  ensureAudio();
+  soundSelect();
+});
+els.infoDialog.addEventListener("click", (event) => {
+  if (event.target === els.infoDialog) els.infoDialog.close();
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.code === "Space") {

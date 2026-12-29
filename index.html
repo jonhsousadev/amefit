@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amefit | Treinos</title>
+  <meta name="description" content="Treinos guiados do Spectral Complex com objetivos, fases e temporizadores." />
+  <meta name="theme-color" content="#6b21a8" />
+  <title>Spectral Complex | Treinos</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -11,7 +13,7 @@
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="phase-red">
+<body class="phase-amethyst">
   <main class="app">
     <section id="activity-selector" class="activity-selector">
       <div class="brand">
@@ -21,11 +23,11 @@
             <polygon points="32,4 54,18 32,26 10,18" fill="#f5d0fe" fill-opacity="0.45" />
           </svg>
         </span>
-        <span class="brand-name">Amefit</span>
+        <span class="brand-name">Spectral Complex</span>
       </div>
       <p class="mode-label">ESCOLHA SUA ATIVIDADE</p>
       <h1 class="exercise-title">Qual treino de hoje?</h1>
-      <p class="exercise-desc">Alterne os dias para combinar força, condicionamento e cardio na sua rotina.</p>
+      <p class="exercise-desc">Escolha um treino pelo objetivo e avance do aquecimento ao esforço máximo.</p>
       <p id="activity-status" class="activity-status" role="status">Carregando treinos...</p>
       <div id="activity-list" class="activity-list"></div>
     </section>
@@ -48,7 +50,7 @@
             <line x1="32" y1="26" x2="32" y2="60" stroke="#f5d0fe" stroke-opacity="0.35" stroke-width="1.5" />
           </svg>
         </span>
-        <span class="brand-name">Amefit</span>
+        <span class="brand-name">Spectral Complex</span>
         <span id="workout-name" class="workout-name"></span>
       </div>
 
@@ -65,7 +67,13 @@
 
     <section class="stage">
       <p id="mode-label" class="mode-label">PRONTO PARA INICIAR</p>
-      <h1 id="exercise-title" class="exercise-title">Dumbbell Swing</h1>
+      <div class="exercise-heading">
+        <h1 id="exercise-title" class="exercise-title">Dumbbell Swing</h1>
+        <button id="exercise-info-btn" class="btn btn-ghost btn-icon info-icon-btn" type="button" aria-label="Detalhes do exercício" title="Detalhes do exercício">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+        </button>
+      </div>
+      <p id="workout-objective" class="workout-objective"></p>
       <p id="exercise-desc" class="exercise-desc">
         Dois halteres de 5 kg juntos (~10 kg). Impulsione o quadril à frente e mantenha o tronco firme.
       </p>
@@ -81,6 +89,19 @@
         </div>
       </div>
 
+      <div
+        id="workout-progress"
+        class="workout-progress"
+        role="progressbar"
+        aria-label="Progresso do treino"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        aria-valuetext="0% concluído"
+      >
+        <span id="workout-progress-fill" class="workout-progress-fill"></span>
+      </div>
+
       <p id="next-preview" class="next-preview">Próximo: Gorilla Cross-Body Row</p>
     </section>
 
@@ -91,13 +112,48 @@
 
     <footer class="controls">
       <button id="start-btn" class="btn btn-primary" type="button">Começar exercício</button>
-      <button id="pause-btn" class="btn btn-secondary" type="button" disabled>Pausar</button>
-      <button id="restart-step-btn" class="btn btn-secondary" type="button">Repetir Bloco</button>
-      <button id="next-step-btn" class="btn btn-secondary" type="button" disabled>Ir para descanso</button>
-      <button id="reset-all-btn" class="btn btn-ghost" type="button">Zerar Treino</button>
-      <button id="choose-activity-btn" class="btn btn-ghost" type="button">Escolher outra atividade</button>
+      <button id="pause-btn" class="btn btn-secondary btn-icon" type="button" aria-label="Pausar" title="Pausar" disabled>
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z" fill="currentColor" /></svg>
+        <svg class="resume-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z" fill="currentColor" /></svg>
+      </button>
+      <button id="restart-step-btn" class="btn btn-secondary btn-icon" type="button" aria-label="Repetir bloco" title="Repetir bloco">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15-6l3 3M21 4v4h-4M21 13a9 9 0 0 1-15 6l-3-3M3 20v-4h4" /></svg>
+      </button>
+      <button id="next-step-btn" class="btn btn-secondary btn-icon" type="button" aria-label="Ir para descanso" title="Ir para descanso" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 8 7-8 7zM14 5l8 7-8 7z" fill="currentColor" stroke="none" /></svg>
+      </button>
+      <button id="reset-all-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Zerar treino" title="Zerar treino">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8M3 3v5h5" /></svg>
+      </button>
+      <button id="choose-activity-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Escolher outra atividade" title="Escolher outra atividade">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>
+      </button>
     </footer>
     </div>
+
+    <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-dialog-title">
+      <header class="info-dialog-header">
+        <div>
+          <p id="info-dialog-kicker" class="info-dialog-kicker"></p>
+          <h2 id="info-dialog-title"></h2>
+        </div>
+        <button id="close-info-dialog" class="btn btn-ghost btn-icon info-close-btn" type="button" aria-label="Fechar detalhes" title="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+      <section class="info-dialog-section">
+        <h3 id="info-objective-label">Objetivo</h3>
+        <p id="info-objective"></p>
+      </section>
+      <section class="info-dialog-section">
+        <h3 id="info-description-label">Detalhes</h3>
+        <p id="info-description"></p>
+      </section>
+      <section id="info-next-section" class="info-dialog-section" hidden>
+        <h3>A seguir</h3>
+        <p id="info-next"></p>
+      </section>
+    </dialog>
   </main>
 
   <script src="app.js"></script>

@@ -1,11 +1,168 @@
 {
   "workouts": [
     {
-      "id": "day-1",
+      "id": "spectral-complex",
       "day": "DIA 1",
+      "title": "Circuito Spectral",
+      "name": "Dia 1 • Força + cardio",
+      "description": "Quatro séries cronometradas de força, seguidas por cinco minutos de cardio contínuo.",
+      "objective": "Desenvolver força de corpo inteiro e condicionamento, mantendo técnica estável até o final.",
+      "phaseClass": "phase-red",
+      "rounds": 4,
+      "exercises": [
+        {
+          "block": "main",
+          "series": "Bloco principal",
+          "phaseClass": "phase-blue",
+          "title": "Halo",
+          "desc": "Com halteres de 5 kg, circule ao redor da cabeça alternando os lados. Mantenha o abdômen firme.",
+          "workSec": 25,
+          "restSec": 10
+        },
+        {
+          "block": "main",
+          "series": "Bloco principal",
+          "phaseClass": "phase-blue",
+          "title": "Remada / Rows",
+          "desc": "Use halteres de 5 kg. Incline o tronco com a coluna neutra e reme com controle.",
+          "workSec": 25,
+          "restSec": 10
+        },
+        {
+          "block": "main",
+          "series": "Bloco principal",
+          "phaseClass": "phase-blue",
+          "title": "Swings",
+          "desc": "Use halteres de 5 kg. Impulsione o quadril à frente sem perder a postura.",
+          "workSec": 25,
+          "restSec": 10
+        },
+        {
+          "block": "main",
+          "series": "Bloco principal",
+          "phaseClass": "phase-blue",
+          "title": "Flexões / Pushups",
+          "desc": "Mantenha o corpo alinhado e escolha uma variação que permita repetir com técnica estável.",
+          "workSec": 25,
+          "restSec": 10
+        },
+        {
+          "block": "main",
+          "series": "Bloco principal",
+          "phaseClass": "phase-blue",
+          "title": "Clean & Push",
+          "desc": "Use halteres de 5 kg. Leve-os aos ombros e empurre para cima com controle.",
+          "workSec": 25,
+          "restSec": 10
+        },
+        {
+          "block": "main",
+          "series": "Bloco principal",
+          "phaseClass": "phase-blue",
+          "title": "Thrusters",
+          "desc": "Use halteres de 5 kg. Una agachamento e desenvolvimento sem perder o alinhamento.",
+          "workSec": 25,
+          "restSec": 10
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos normais",
+          "desc": "Faça polichinelos normais em ritmo contínuo até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos frontais",
+          "desc": "Alterne as pernas à frente, elevando os braços em ritmo constante até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos normais",
+          "desc": "Faça polichinelos normais em ritmo contínuo até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos frontais",
+          "desc": "Alterne as pernas à frente, elevando os braços em ritmo constante até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos normais",
+          "desc": "Faça polichinelos normais em ritmo contínuo até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos frontais",
+          "desc": "Alterne as pernas à frente, elevando os braços em ritmo constante até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos normais",
+          "desc": "Faça polichinelos normais em ritmo contínuo até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos frontais",
+          "desc": "Alterne as pernas à frente, elevando os braços em ritmo constante até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos normais",
+          "desc": "Faça polichinelos normais em ritmo contínuo até o próximo sinal.",
+          "workSec": 30,
+          "restSec": 0
+        },
+        {
+          "block": "finisher",
+          "series": "Finalizador Cardio • 5 min",
+          "phaseClass": "phase-red",
+          "title": "Polichinelos frontais",
+          "desc": "Último intervalo. Mantenha o movimento até zerar a contagem dos cinco minutos.",
+          "workSec": 30,
+          "restSec": 0
+        }
+      ]
+    },
+    {
+      "id": "day-1",
+      "day": "DIA 2",
       "title": "Força e corpo inteiro",
-      "name": "Dia 1 • Força",
+      "name": "Dia 2 • Força",
       "description": "Circuito com halteres e peso corporal para trabalhar o corpo todo. Use cargas que permitam manter a técnica.",
+      "objective": "Construir força geral e estabilidade com movimentos de corpo inteiro.",
       "phaseClass": "phase-red",
       "exercises": [
         {
@@ -132,11 +289,12 @@
     },
     {
       "id": "day-2",
-      "day": "DIA 2",
+      "day": "DIA 3",
       "title": "Cardio intervalado",
-      "name": "Dia 2 • Cardio",
+      "name": "Dia 3 • Cardio",
       "description": "Intervalos de baixo equipamento com polichinelos, mountain climbers e variações. Escolha versões de baixo impacto quando precisar.",
-      "phaseClass": "phase-blue",
+      "objective": "Elevar o condicionamento cardiovascular com intervalos adaptáveis e baixo equipamento.",
+      "phaseClass": "phase-red",
       "exercises": [
         {
           "series": "Circuito 1",
